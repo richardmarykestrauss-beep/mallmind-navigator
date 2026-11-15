@@ -1,0 +1,22 @@
+# Netlify deploy config for the MallMind wayfinder (static Vite single-page app).
+# Garden Route wayfinder opens at:  /pilot?mall=garden-route-mall
+#
+# The /navigate and /pilot wayfinder is fully client-side (no backend/database needed),
+# so this deploys and works with no environment variables. The /search and /assistant
+# routes need the backend + data and will be inert on this static deploy — that is
+# expected for the v1 "wayfinder" public link.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Match the repo's engines (node 22.x) so the cloud build matches local.
+  NODE_VERSION = "22"
+
+# SPA fallback: serve index.html for any path so deep links (e.g. a shared
+# /pilot?mall=garden-route-mall link) work on first load / refresh.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
